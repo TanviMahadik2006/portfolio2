@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tanvi Mahadik | Developer Portfolio</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+body{
+    background: linear-gradient(120deg, #020024, #00001d, #020024);
+    color: white;
+    overflow-x: hidden;
+}
+
+/* GLASS BASE */
+.glass{
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255,255,255,0.15);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    border-radius: 12px;
+}
+
+/* NAVBAR */
+nav{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 60px;
+    height: 80px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(1,1,38,0.7);
+    backdrop-filter: blur(12px);
+}
+.logo{
+    font-size: 1.6rem;
+    font-weight: 600;
+}
+nav ul{
+    display: flex;
+    gap: 25px;
+}
+nav ul li{
+    list-style: none;
+}
+nav ul li a{
+    text-decoration: none;
+    color: white;
+    font-size: 15px;
+}
+nav ul li a:hover{
+    color: #9b7bff;
+}
+
+/* HERO */
+.firstsection{
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin: 120px 0;
+    animation: fadeUp 1.2s ease forwards;
+}
+.leftsection{
+    width: 40%;
+    font-size: 3rem;
+}
+.leftsection span{
+    color: #b983ff;
+}
+#element{
+    color: #7aa2ff;
+    font-size: 2rem;
+}
+.buttons{
+    margin-top: 30px;
+}
+.btn{
+    display: inline-block;
+    padding: 12px 22px;
+    margin-right: 15px;
+    background: linear-gradient(135deg,#7b5cff,#5a9bff);
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 14px;
+    position: relative;
+    overflow: hidden;
+}
+.btn::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(120deg,transparent,rgba(255,255,255,.6),transparent);
+    transform:translateX(-100%);
+}
+.btn:hover::after{
+    transform:translateX(100%);
+    transition:0.6s;
+}
+
+.rightsection img{
+    width: 80%;
+    animation: float 4s ease-in-out infinite;
+    filter: drop-shadow(0 30px 50px rgba(0,0,0,0.6));
+}
+
+/* DIVIDER */
+hr{
+    border: 0;
+    height: 2px;
+    background: linear-gradient(to right,transparent,#9b7bff,transparent);
+    margin: 80px;
+}
+
+/* SECTIONS */
+.secondsection{
+    max-width: 80vw;
+    margin: auto;
+    animation: fadeUp 1.3s ease forwards;
+}
+.text-gray{
+    color: #aaa;
+}
+.secondsection h1{
+    font-size: 2rem;
+    margin-bottom: 40px;
+}
+
+/* EXPERIENCE */
+.experience{
+    display: flex;
+    gap: 40px;
+}
+.exp-card{
+    padding: 25px;
+    width: 30%;
+    transition: transform .4s, box-shadow .4s;
+}
+.exp-card:hover{
+    transform: translateY(-12px) rotateX(6deg) rotateY(-6deg);
+    box-shadow: 0 30px 60px rgba(0,0,0,0.7);
+}
+.exp-card i{
+    font-size: 30px;
+    color: #b983ff;
+    margin-bottom: 10px;
+}
+.exp-card p{
+    font-size: 14px;
+    color: #ccc;
+}
+
+/* PROJECTS */
+.projects{
+    display: flex;
+    gap: 30px;
+    margin-bottom: 80px;
+}
+.project-card{
+    padding: 25px;
+    width: 30%;
+    transition: transform .4s, box-shadow .4s;
+}
+.project-card:hover{
+    transform: translateY(-12px) rotateX(6deg) rotateY(-6deg);
+    box-shadow: 0 30px 60px rgba(0,0,0,0.7);
+}
+.project-card i{
+    font-size: 28px;
+    color: #b983ff;
+}
+.project-card p{
+    font-size: 14px;
+    color: #ccc;
+}
+.project-card a{
+    color: #7aa2ff;
+    text-decoration: none;
+}
+
+/* FOOTER */
+footer{
+    padding: 40px 0;
+    background: rgba(0,0,0,0.4);
+    backdrop-filter: blur(12px);
+}
+.footer{
+    display: flex;
+    justify-content: space-around;
+}
+.footer ul{
+    list-style: none;
+}
+.footer ul li{
+    margin-bottom: 10px;
+}
+.footer ul li a{
+    color: #aaa;
+    text-decoration: none;
+}
+.footer ul li a:hover{
+    color: white;
+}
+.footer-rights{
+    text-align: center;
+    color: gray;
+    margin-top: 20px;
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp{
+    from{opacity:0; transform:translateY(40px);}
+    to{opacity:1; transform:translateY(0);}
+}
+@keyframes float{
+    0%{transform:translateY(0);}
+    50%{transform:translateY(-18px);}
+    100%{transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">Tanvi's Portfolio</div>
+    <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#">Contact</a></li>
+    </ul>
+</nav>
+
+<section class="firstsection">
+    <div class="leftsection">
+        Hi, My name is <span>Tanvi Mahadik</span>
+        <div>and I am a</div>
+        <span id="element"></span>
+
+        <div class="buttons">
+            <a href="https://github.com/TanviMahadik2006" target="_blank" class="btn">
+                <i class="fa-brands fa-github"></i> GitHub
+            </a>
+            <a href="https://www.linkedin.com/in/tanvi-mahadik-855a59329/" target="_blank" class="btn">
+                <i class="fa-brands fa-linkedin"></i> LinkedIn
+            </a>
+        </div>
+    </div>
+
+    <div class="rightsection">
+        <img src="img.png.png" alt="developer">
+    </div>
+</section>
+
+<hr>
+
+<section class="secondsection">
+    <span class="text-gray">What I have done so far</span>
+    <h1>Experience & Skills</h1>
+
+    <div class="experience">
+        <div class="exp-card glass">
+            <i class="fa-brands fa-html5"></i>
+            <h3>HTML & CSS</h3>
+            <p>Responsive layouts, clean UI, semantic HTML.</p>
+        </div>
+        <div class="exp-card glass">
+            <i class="fa-solid fa-code"></i>
+            <h3>DSA (C++)</h3>
+            <p>Arrays, strings, recursion, sorting.</p>
+        </div>
+        <div class="exp-card glass">
+            <i class="fa-brands fa-js"></i>
+            <h3>JavaScript</h3>
+            <p>DOM manipulation, API handling.</p>
+        </div>
+    </div>
+</section>
+
+<hr>
+
+<section class="secondsection" id="projects">
+    <span class="text-gray">What I have built</span>
+    <h1>Projects</h1>
+
+    <div class="projects">
+        <div class="project-card glass">
+            <i class="fa-solid fa-cloud-sun"></i>
+            <h3>Weather App</h3>
+             <a href="https://rainbow-griffin-62ffa2.netlify.app/">view </a>
+            <p>Weather app using API.</p>
+        </div>
+        <div class="project-card glass">
+            <i class="fa-solid fa-robot"></i>
+            <h3>Chatbot</h3>
+            <a href="https://tanvimahadik2006.github.io/chatbox/">view </a>
+            <p>Simple chatbot using JavaScript.</p>
+        </div>
+        <div class="project-card glass">
+            <i class="fa-solid fa-robot"></i>
+            <h3>dailynotex</h3>
+            <a href="https://tanvimahadik2006.github.io/notesdaily/">view </a>
+            <p>daily notes using HTML.</p>
+       </div>
+    </div>
+</section>
+
+<footer>
+    <div class="footer">
+        <h3>Tanvi Mahadik</h3>
+    </div>
+   <div class="footer-rights">
+    © 2026 Tanvi Mahadik | All Rights Reserved | Contact:
+    <a href="mailto:tanvimahadik@gmail.com" style="color:#7aa2ff; text-decoration:none;">
+        tanvimahadik@gmail.com | contact me : 9518517793
+    </a>
+</div>
+
+</footer>
+
+<!-- Typed JS -->
+<script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+<script>
+new Typed('#element', {
+    strings: ['Web Developer', 'Frontend Learner', 'DSA Beginner'],
+    typeSpeed: 50,
+    backSpeed: 30,
+    loop: true
+});
+</script>
+
+</body>
+</html>
